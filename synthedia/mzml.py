@@ -166,7 +166,7 @@ class Spectrum():
             self.centroid = True
 
         if options.esi_instability > 0:
-            self.esi_instability_factor = 1 - ( random.randint(0,options.esi_instability * 100) / 10000 )
+            self.esi_instability_factor = 1 - ( random.randint(0,int(options.esi_instability * 100)) / 10000 )
         else:
             self.esi_instability_factor = 1
 
