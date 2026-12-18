@@ -411,6 +411,10 @@ class InputReader (object):
                 if (float(precursor['PrecursorMz'].iloc[0]) < options.ms1_min_mz) or (float(precursor['PrecursorMz'].iloc[0]) > options.ms1_max_mz):
                     continue
 
+                mzs = precursor['FragmentMz'].astype(float)
+                if not ((mzs > options.ms2_min_mz) & (mzs < options.ms2_max_mz)).any():
+                    continue
+                
                 peptides.append(
                     SyntheticPeptide(
                         options,
